@@ -66,9 +66,9 @@ The keyboard always works. When a DualSense or Xbox controller is connected, pre
 | Start | Space, Return, or F1 | ✕ / A |
 | Rotate Left | ←, A, Z, or Caps Lock | Left stick or D-pad ← |
 | Rotate Right | →, D, X, or Ctrl | Left stick or D-pad → |
-| Thrust | ↑, W, or Shift | R2 / RT, Left stick ↑, or D-pad ↑ |
+| Thrust | ↑, W, or Shift | L2 / LT or R2 / RT |
 | Fire (max 4 shots) | Space, Return, or J | ✕ / A or R1 / RB |
-| Hyperspace | H, ↓, S, or Tab | □ / X, L1 / LB, or L2 / LT |
+| Hyperspace | H, ↓, S, or Tab | □ / X or L1 / LB |
 | Pause / Resume | F2, P, or Esc | Options / Menu (✕ / A or ○ / B to resume) |
 | Close Page | Esc or same F-key | ○ / B |
 | Sound / Music | F3 · F4 | — |

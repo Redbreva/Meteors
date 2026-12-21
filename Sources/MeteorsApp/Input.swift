@@ -119,12 +119,11 @@ final class InputManager {
 
         if controllerSession.isJoystickActive, let pad = controllerMonitor.extendedGamepad {
             let lx = pad.leftThumbstick.xAxis.value
-            let ly = pad.leftThumbstick.yAxis.value
             if lx < -0.35 || pad.dpad.left.isPressed { state.rotateLeft = true }
             if lx > 0.35 || pad.dpad.right.isPressed { state.rotateRight = true }
-            if ly > 0.35 || pad.dpad.up.isPressed || pad.rightTrigger.value > 0.25 { state.thrust = true }
+            if pad.rightTrigger.value > 0.25 || pad.leftTrigger.value > 0.25 { state.thrust = true }
             if pad.buttonA.isPressed || pad.rightShoulder.isPressed { state.fire = true }
-            if pad.buttonX.isPressed || pad.leftShoulder.isPressed || pad.leftTrigger.value > 0.25 { state.hyperspace = true }
+            if pad.buttonX.isPressed || pad.leftShoulder.isPressed { state.hyperspace = true }
         }
 
         return state

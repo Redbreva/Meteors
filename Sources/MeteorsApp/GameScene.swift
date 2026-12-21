@@ -635,9 +635,9 @@ final class GameScene {
         let rows: [(String, String, String)] = [
             ("ROTATE LEFT", "← / A / Z / CAPS LOCK", "LEFT STICK / D-PAD ←"),
             ("ROTATE RIGHT", "→ / D / X / CTRL", "LEFT STICK / D-PAD →"),
-            ("THRUST", "↑ / W / SHIFT", "R2 / RT / STICK UP"),
+            ("THRUST", "↑ / W / SHIFT", "L2 / LT OR R2 / RT"),
             ("FIRE", "SPACE / RETURN / J", "✕ / A OR R1 / RB"),
-            ("HYPERSPACE", "H / ↓ / S / TAB", "□ / X, L1 / LB, L2 / LT"),
+            ("HYPERSPACE", "H / ↓ / S / TAB", "□ / X OR L1 / LB"),
             ("PAUSE / RESUME", "F2 / P / ESC", "OPTIONS / MENU"),
             ("SOUND / MUSIC", "F3 (SFX)  ·  F4 (MUSIC)", "—"),
             ("DISPLAY MODE", "F12 OR G (HI-RES / BBC)", "—"),
