@@ -9,6 +9,8 @@ func color(_ r: Float, _ g: Float, _ b: Float, _ a: Float = 1, intensity: Float 
     return RGBA(lin(r) * intensity * a, lin(g) * intensity * a, lin(b) * intensity * a, a)
 }
 
+func glow(_ c: RGBA, _ k: Float = 1) -> RGBA { RGBA(c.x * k, c.y * k, c.z * k, 0) }
+
 enum TextAlign { case left, center, right }
 
 struct SpriteBatch {
@@ -23,6 +25,14 @@ struct SpriteBatch {
     mutating func sprite(_ name: String, x: Float, y: Float, w: Float, h: Float, rotation: Float = 0, color c: RGBA = RGBA(1, 1, 1, 1)) {
         let r = atlas.rect(name)
         items.append(SpriteInstance(posSize: SIMD4(x, y, w, h), uv: r.uv, color: c, extra: SIMD4(rotation, 0, 0, 0)))
+    }
+
+    mutating func segment(_ name: String, from a: SIMD2<Float>, to b: SIMD2<Float>, thickness: Float, color c: RGBA) {
+        let d = b - a
+        let len = simd_length(d)
+        guard len > 0.01 else { return }
+        let mid = (a + b) * 0.5
+        sprite(name, x: mid.x, y: mid.y, w: len, h: thickness, rotation: atan2f(d.y, d.x), color: c)
     }
 
     mutating func rect(x: Float, y: Float, w: Float, h: Float, color c: RGBA) {
@@ -61,6 +71,21 @@ struct SpriteBatch {
             }
             pen += Float(g.advance) * scale + tracking
         }
+    }
+
+    mutating func glowText(_ s: String, x: Float, y: Float, size: Float, style: FontStyle = .display, align: TextAlign = .center,
+                           color c: RGBA, glowStrength: Float = 0.65, tracking: Float = 0) {
+        let w = textWidth(s, size: size, style: style, tracking: tracking)
+        var cx = x
+        switch align {
+        case .left: cx = x + w / 2
+        case .center: break
+        case .right: cx = x - w / 2
+        }
+        if glowStrength > 0 {
+            sprite("dot", x: cx, y: y + size * 0.34, w: w * 1.25 + size * 2.2, h: size * 2.4, color: glow(c, glowStrength * 0.28))
+        }
+        text(s, x: x, y: y, size: size, style: style, align: align, color: c, tracking: tracking)
     }
 }
 

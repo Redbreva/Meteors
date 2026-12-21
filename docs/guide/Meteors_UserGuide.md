@@ -1,32 +1,33 @@
 ---
 title: Meteors
-subtitle: macOS Native Edition — Version 0.1
+subtitle: macOS Native Edition — Version 1.0
 cover: ../00_title.png
-cover_alt: Meteors BBC Micro Mode 1 title screen
-palette: 0A1B33 007799 E6F7FF
+cover_alt: Meteors 2027 Hi-Res Edition title screen
+palette: 08162C 007EA8 E6F7FF
+picture_width: 248
 ---
 
-A faithful native macOS recreation of **Neil Raine’s** classic 1982 Acornsoft BBC Micro space shooter **Meteors** — built from the original BBC Micro source code and shape tables, with zero external runtime dependencies.
+A faithful native macOS recreation and **2027 Hi-Res HDR** reimagining of **Neil Raine’s** classic 1982 Acornsoft BBC Micro space shooter **Meteors** — built from the original BBC Micro source code and shape tables, with zero external runtime dependencies.
 
-Pilot your starfighter across a wrap-around asteroid field, shatter large meteors into drifting fragments, dodge and outshoot wandering red and magenta saucers, and hit hyperspace only when you dare — because re-entry carries a real risk!
+Pilot your starfighter across a drifting nebula asteroid belt, shatter sunlit cratered rocks into glowing cyan fragments, outshoot armoured crimson and magenta saucers, and switch live (**F12**) at any moment between the **2027 Hi-Res HDR** edition (with stereo synthwave music) and the authentic **1982 BBC Micro MODE 1** classic!
 
 # Background
 
 *Meteors* was written by **Neil Raine** and published by **Acornsoft** in 1982 for the BBC Micro, where it became one of the definitive home-computer conversions of Atari’s *Asteroids* (1979).
 
-This **Version 0.1** macOS Native Edition brings the authentic **1982 BBC Micro MODE 1** look, exact 32-angle ship geometry, meteor splitting, large and small saucer behaviour, and retro chip sound effects into the collection’s standard red BBC function-key frame with full DualSense / Xbox controller support.
+This **Version 1.0** edition adds a **2027 Hi-Res HDR** mode (nebula backdrop, ringed gas giant, shaded titanium starfighter, cratered asteroids, bloom, shockwaves, and stereo synthwave music) alongside the authentic 1982 gameplay and DualSense / Xbox controller support.
 
 # Gallery
 
-| ![Title screen](../00_title.png) | ![Gameplay (BBC MODE 1)](../04_gameplay_bbc.png) |
+| ![Gameplay — 2027 Hi-Res HDR](../01_gameplay_hires.png) | ![Small magenta saucer (Hi-Res)](../02_saucer_hires.png) |
 |---|---|
-| ![Small magenta saucer](../05_saucer_bbc.png) | ![Controls & battery (F6)](../02_controls.png) |
+| ![Explosions & shockwaves (Hi-Res)](../03_explosion_hires.png) | ![Authentic 1982 BBC Micro mode (F12)](../07_bbc_micro.png) |
 
 # How to Play
 
 - **Goal:** Destroy every meteor on the screen to advance to the next **Sheet**. Each new sheet starts with more meteors moving faster.
 - **Splitting Rocks:** Large meteors split into **two medium** meteors; medium meteors split into **two small** meteors; small meteors vanish when hit.
-- **Saucers:** After the first six **large red saucers** (which fire wildly), **small magenta saucers** appear — smaller, faster, worth **1,000 points**, and aiming straight for your ship!
+- **Saucers:** After the first six **large crimson saucers** (which fire wildly), **small magenta saucers** appear — smaller, faster, worth **1,000 points**, and aiming straight for your ship!
 - **Hyperspace:** Teleports you to a random spot on the screen and stops your drift — but roughly **1 in 6** jumps destroys your ship on re-entry.
 - **Scoring:** Large meteor **20** · Medium meteor **50** · Small meteor **100** · Large saucer **200** · Small saucer **1,000**.
 - **Lives:** Start with **3 ships** and earn an **extra ship every 10,000 points**. You respawn in the centre once the safe zone is clear of meteors and saucers.
@@ -36,7 +37,7 @@ This **Version 0.1** macOS Native Edition brings the authentic **1982 BBC Micro 
 The game runs in a fixed **4:3 picture (1024 × 768)** above a strip of twelve red BBC function keys, inside an aspect-locked window that scales cleanly in full screen.
 
 - **Top bar:** your **SCORE** (left), the **HIGH** score (centre), and the current **SHEET** (right).
-- **Bottom bar:** spare ships (left), current status (centre), and active control mode (right).
+- **Bottom bar:** spare ships (left), current display mode and status (centre), and active control mode (right).
 - **Function-key strip:** press a function key or click it directly. Blue keys are active; dimmed keys are unavailable right now.
 
 ## Function Keys
@@ -46,7 +47,7 @@ The game runs in a fixed **4:3 picture (1024 × 768)** above a strip of twelve r
 | F1 | **PLAY** from the title screen; **RESUME** when paused |
 | F2 | **PAUSE** and resume gameplay |
 | F3 | **SOUND** effects on / off |
-| F4 | Unused |
+| F4 | **MUSIC:** procedural 2027 synthwave soundtrack on / off (Hi-Res mode) |
 | F5 | **HI-SCORES:** view the Meteors Hall of Fame (title screen) |
 | F6 | **CONTROLS:** view keyboard and controller bindings and battery level (title screen) |
 | F7 | **BRIEFING:** rules, scoring, and saucer notes (title screen) |
@@ -54,7 +55,7 @@ The game runs in a fixed **4:3 picture (1024 × 768)** above a strip of twelve r
 | F9 | Unused |
 | F10 | **FULLSCRN:** toggle full screen |
 | F11 | **END GAME / TITLE:** end the current run and return to the title screen |
-| F12 | **HI-RES:** BBC Micro mode (Version 0.1) |
+| F12 | **HI-RES:** switch live between **2027 Hi-Res HDR** and **1982 BBC Micro** modes |
 
 # Controls & Game Controllers
 
@@ -70,16 +71,16 @@ The keyboard always works. When a DualSense or Xbox controller is connected, pre
 | Hyperspace | H, ↓, S, or Tab | □ / X, L1 / LB, or L2 / LT |
 | Pause / Resume | F2, P, or Esc | Options / Menu (✕ / A or ○ / B to resume) |
 | Close Page | Esc or same F-key | ○ / B |
-| Sound / Full Screen / End Game | F3 · F10 (⌃⌘F) · F11 | — |
+| Sound / Music | F3 · F4 | — |
+| Display / Full Screen / End Game | F12 or G · F10 (⌃⌘F) · F11 | — |
 
 # Display, Audio & Saves
 
-- **Display Mode:** Version 0.1 renders the authentic **1982 BBC Micro MODE 1** 4-colour playfield (Yellow ship, Cyan meteors, Red large saucer/bullets switching to Magenta for the small saucer). Press **F10** (or **⌃⌘F**) for full screen.
-- **Audio:** Authentic retro chip-style sound effects (**F3**) including laser sweep, saucer warble, accelerating heartbeat, explosions, and extra-ship chime.
-- **Saved Progress & High Scores:** Top-10 Hall of Fame (seeded with the original *Acornsoft* 1,000-point table) saves automatically in `~/Library/Application Support/Meteors/highscores.json`.
+- **Display Modes:** Press **F12** (or **G**) at any time to switch live between **2027 Hi-Res HDR** (nebula backdrop, shaded ships and asteroids, dynamic lighting, bloom, shockwaves) and the authentic **1982 BBC Micro MODE 1** picture. Press **F10** (or **⌃⌘F**) for full screen.
+- **Audio:** Stereo audio adapts automatically — warm procedural **2027 synthwave music** (**F4**) and stereo-panned sci-fi effects (**F3**) in Hi-Res, or authentic BBC Micro chip tones (laser sweep, saucer warble, accelerating heartbeat, explosions) in classic mode.
+- **Saved Progress & High Scores:** Top-10 Hall of Fame (seeded with the original *Acornsoft* 1,000-point table) saves automatically in `~/Library/Application Support/Meteors/highscores.json`. Display mode preference is remembered between launches.
 
 # Credits
 
-- **Original game:** *Meteors* (1982) by **Neil Raine**, published by **Acornsoft**. Source released under the BSD 3-Clause License (`Copyright (c) 1990, Neil Raine`).
-- **Reference source:** Official Acorn / RISC OS Open `Meteors` archive (`Srce6502` and `s/MetShapes`).
-- **macOS Edition:** Native Swift, AppKit, Metal, AVFoundation, GameController, and CoreHaptics build with zero external dependencies.
+- **Original game:** *Meteors* (1982) by **Neil Raine** / **Acornsoft** (BSD 3-Clause, `Copyright (c) 1990, Neil Raine`).
+- **macOS Edition:** Native Swift, AppKit, Metal, AVFoundation, GameController, and CoreHaptics — zero external dependencies.

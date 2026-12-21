@@ -44,8 +44,8 @@ struct GlyphEntry {
 
 final class Atlas {
     let texture: MTLTexture
-    let width = 2048
-    let height = 2048
+    let width = 4096
+    let height = 4096
     private var entries: [String: AtlasRect] = [:]
     var glyphs: [FontStyle: [Character: GlyphEntry]] = [:]
 
@@ -65,18 +65,60 @@ final class Atlas {
         guard let tex = device.makeTexture(descriptor: desc) else { return nil }
         self.texture = tex
 
+        // 1. Utility & FX textures
         packSolid(name: "white", w: 16, h: 16, r: 255, g: 255, b: 255, a: 255)
-        packDot(name: "dot", size: 64)
+        packDot(name: "dot", size: 96)
+        packRing(name: "ring", size: 128)
+        packSpark(name: "spark", size: 96)
 
-        // Pack all 43 white-mask shapes from MeteorsShapesData (tinted at draw time for exact BBC colours)
+        // 2. Authentic 1982 BBC Micro MODE 1 shapes (43) + UDG 224 spare-ship icon
         for shape in MeteorsShapesData.all {
             packShape(name: "shape_\(shape.id)", shape: shape)
         }
-
-        // Pack BBC UDG 224 spare-ship icon (8×8)
         packGlyphBitmap(name: "spare_ship", rows: MeteorsShapesData.spareShipGlyph)
 
-        // Pack font glyphs for shared BBCFrame, Batch, overlays, and UI
+        // 3. 2027 Hi-Res shaded PBR procedural sprites
+        packCG(name: "hires_ship", w: 128, h: 128) { ctx, r in
+            HiResArtwork.drawShip(in: ctx, rect: r, thrusting: false)
+        }
+        packCG(name: "hires_ship_thrust", w: 128, h: 128) { ctx, r in
+            HiResArtwork.drawShip(in: ctx, rect: r, thrusting: true)
+        }
+        packCG(name: "hires_spare_ship", w: 48, h: 48) { ctx, r in
+            HiResArtwork.drawShip(in: ctx, rect: r, thrusting: false)
+        }
+        for v in 0..<4 {
+            packCG(name: "hires_rock_\(v)", w: 192, h: 192) { ctx, r in
+                HiResArtwork.drawAsteroid(in: ctx, rect: r, variant: v)
+            }
+        }
+        packCG(name: "hires_saucer_large", w: 192, h: 112) { ctx, r in
+            HiResArtwork.drawSaucer(in: ctx, rect: r, small: false)
+        }
+        packCG(name: "hires_saucer_small", w: 128, h: 80) { ctx, r in
+            HiResArtwork.drawSaucer(in: ctx, rect: r, small: true)
+        }
+        packCG(name: "hires_bolt_player", w: 48, h: 48) { ctx, r in
+            HiResArtwork.drawBolt(
+                in: ctx, rect: r,
+                core: CGColor(red: 1, green: 1, blue: 0.92, alpha: 1),
+                halo: CGColor(red: 1, green: 0.56, blue: 0.12, alpha: 0.95)
+            )
+        }
+        packCG(name: "hires_bolt_saucer", w: 48, h: 48) { ctx, r in
+            HiResArtwork.drawBolt(
+                in: ctx, rect: r,
+                core: CGColor(red: 1, green: 0.88, blue: 1, alpha: 1),
+                halo: CGColor(red: 1, green: 0.15, blue: 0.72, alpha: 0.95)
+            )
+        }
+        for i in 0..<5 {
+            packCG(name: "hires_debris_\(i)", w: 64, h: 64) { ctx, r in
+                HiResArtwork.drawDebris(in: ctx, rect: r, index: i)
+            }
+        }
+
+        // 4. Font glyphs for shared BBCFrame, Batch, overlays, and UI
         let chars = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·✕○□△←→↑↓⌃⌘"
         for style in FontStyle.allCases {
             var table: [Character: GlyphEntry] = [:]
@@ -116,6 +158,29 @@ final class Atlas {
         return r
     }
 
+    private func packCG(name: String, w: Int, h: Int, draw: (CGContext, CGRect) -> Void) {
+        let (ox, oy) = alloc(w: w, h: h)
+        let cs = CGColorSpaceCreateDeviceRGB()
+        var cell = [UInt8](repeating: 0, count: w * h * 4)
+        if let ctx = CGContext(
+            data: &cell, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+            space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) {
+            ctx.setAllowsAntialiasing(true)
+            ctx.setShouldAntialias(true)
+            draw(ctx, CGRect(x: 0, y: 0, width: w, height: h))
+            // Copy vertically flipped so CG Y-up matches Metal top-down atlas rows
+            for y in 0..<h {
+                let srcRow = (h - 1 - y) * w * 4
+                let dstRow = ((oy + y) * width + ox) * 4
+                for x in 0..<(w * 4) {
+                    buf[dstRow + x] = cell[srcRow + x]
+                }
+            }
+        }
+        _ = register(name: name, x: ox, y: oy, w: w, h: h)
+    }
+
     private func packSolid(name: String, w: Int, h: Int, r: UInt8, g: UInt8, b: UInt8, a: UInt8) {
         let (ox, oy) = alloc(w: w, h: h)
         for y in 0..<h {
@@ -142,13 +207,45 @@ final class Atlas {
         _ = register(name: name, x: ox, y: oy, w: size, h: size)
     }
 
+    private func packRing(name: String, size: Int) {
+        let (ox, oy) = alloc(w: size, h: size)
+        let c = Float(size - 1) * 0.5
+        for y in 0..<size {
+            for x in 0..<size {
+                let dx = (Float(x) - c) / c, dy = (Float(y) - c) / c
+                let d = sqrtf(dx * dx + dy * dy)
+                let ring = expf(-powf((d - 0.72) / 0.14, 2.0))
+                let a = UInt8(max(0, min(255, ring * 255)))
+                let i = ((oy + y) * width + (ox + x)) * 4
+                buf[i] = a; buf[i + 1] = a; buf[i + 2] = a; buf[i + 3] = a
+            }
+        }
+        _ = register(name: name, x: ox, y: oy, w: size, h: size)
+    }
+
+    private func packSpark(name: String, size: Int) {
+        let (ox, oy) = alloc(w: size, h: size)
+        let c = Float(size - 1) * 0.5
+        for y in 0..<size {
+            for x in 0..<size {
+                let dx = abs(Float(x) - c) / c, dy = abs(Float(y) - c) / c
+                let core = expf(-(dx * dx + dy * dy) * 22.0)
+                let rays = max(expf(-dx * 16.0 - dy * 3.0), expf(-dy * 16.0 - dx * 3.0))
+                let v = max(core, rays * 0.9)
+                let a = UInt8(max(0, min(255, v * 255)))
+                let i = ((oy + y) * width + (ox + x)) * 4
+                buf[i] = a; buf[i + 1] = a; buf[i + 2] = a; buf[i + 3] = a
+            }
+        }
+        _ = register(name: name, x: ox, y: oy, w: size, h: size)
+    }
+
     private func packShape(name: String, shape: MeteorsShape) {
         let w = shape.width
         let h = shape.height
         let (ox, oy) = alloc(w: w, h: h)
         for p in shape.points {
             let sx = p.x - shape.minX
-            // Top-down bitmap row (shape Y is up)
             let sy = shape.maxY - p.y
             guard sx >= 0, sx < w, sy >= 0, sy < h else { continue }
             let i = ((oy + sy) * width + (ox + sx)) * 4
