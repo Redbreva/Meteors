@@ -1,0 +1,7 @@
+.DS_Store
+.build/
+assets/AppIcon.icns
+docs/*.png
+Meteors_UserGuide.pdf
+*.dmg
+*.zip
