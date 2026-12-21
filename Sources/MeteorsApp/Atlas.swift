@@ -169,9 +169,9 @@ final class Atlas {
             ctx.setAllowsAntialiasing(true)
             ctx.setShouldAntialias(true)
             draw(ctx, CGRect(x: 0, y: 0, width: w, height: h))
-            // Copy vertically flipped so CG Y-up matches Metal top-down atlas rows
+            // CGContext already writes CG top (y = h) to row 0, matching Metal's top-down atlas layout
             for y in 0..<h {
-                let srcRow = (h - 1 - y) * w * 4
+                let srcRow = y * w * 4
                 let dstRow = ((oy + y) * width + ox) * 4
                 for x in 0..<(w * 4) {
                     buf[dstRow + x] = cell[srcRow + x]
