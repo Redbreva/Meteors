@@ -40,7 +40,7 @@ final class GameScene {
     let vfx = VFXEngine()
     var controllerSession: BBCControllerSession { input.controllerSession }
 
-    var displayMode: DisplayMode = .modern {
+    var displayMode: DisplayMode = .micro {
         didSet {
             audio.hiResMode = (displayMode == .modern)
             UserDefaults.standard.set(displayMode.rawValue, forKey: "displayMode")
@@ -70,7 +70,7 @@ final class GameScene {
            let mode = DisplayMode(rawValue: saved) {
             self.displayMode = mode
         } else {
-            self.displayMode = .modern
+            self.displayMode = .micro   // Classic the first time the game is run
         }
         audio.hiResMode = (self.displayMode == .modern)
 
@@ -595,7 +595,7 @@ final class GameScene {
             "METEORS", into: &b, cx: Self.picW * 0.5, cy: 454, width: 680, maxPixel: 13,
             rows: [Self.bbcYellow, Self.bbcYellow, Self.bbcCyan, Self.bbcCyan, Self.bbcCyan, Self.bbcRed, Self.bbcRed, Self.bbcYellow]
         )
-        b.text("ACORNSOFT (1982)  ·  BY NEIL RAINE  ·  v1.0", x: Self.picW * 0.5, y: 332, size: 15, style: .mono, align: .center, color: Self.bbcCyan)
+        b.text("ACORNSOFT (1982)  ·  BY NEIL RAINE  ·  v1.1", x: Self.picW * 0.5, y: 332, size: 15, style: .mono, align: .center, color: Self.bbcCyan)
         if Int(animTime * 2.2) % 2 == 0 {
             let prompt = controllerSession.isJoystickActive ? "PRESS SPACE, F1 OR ✕ / A TO PLAY" : "PRESS SPACE, RETURN OR F1 TO PLAY"
             b.text(prompt, x: Self.picW * 0.5, y: 266, size: 18, style: .mono, align: .center, color: Self.bbcYellow)

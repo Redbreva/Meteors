@@ -1,6 +1,6 @@
 ---
 title: Meteors
-subtitle: macOS Native Edition — Version 1.0
+subtitle: macOS Native Edition — Version 1.1
 cover: ../00_title.png
 cover_alt: Meteors 2027 Hi-Res Edition title screen
 palette: 08162C 007EA8 E6F7FF
@@ -15,7 +15,7 @@ Pilot your starfighter across a drifting nebula asteroid belt, shatter sunlit cr
 
 *Meteors* was written by **Neil Raine** and published by **Acornsoft** in 1982 for the BBC Micro, where it became one of the definitive home-computer conversions of Atari’s *Asteroids* (1979).
 
-This **Version 1.0** edition adds a **2027 Hi-Res HDR** mode (nebula backdrop, ringed gas giant, shaded titanium starfighter, cratered asteroids, bloom, shockwaves, and stereo synthwave music) alongside the authentic 1982 gameplay and DualSense / Xbox controller support.
+This edition adds a **2027 Hi-Res HDR** mode (nebula backdrop, ringed gas giant, shaded titanium starfighter, cratered asteroids, bloom, shockwaves, and stereo synthwave music) alongside the authentic 1982 gameplay and DualSense / Xbox controller support.
 
 # Gallery
 
@@ -76,10 +76,9 @@ The keyboard always works. When a DualSense or Xbox controller is connected, pre
 
 # Display, Audio & Saves
 
-- **Display Modes:** Press **F12** (or **G**) at any time to switch live between **2027 Hi-Res HDR** (nebula backdrop, shaded ships and asteroids, dynamic lighting, bloom, shockwaves) and the authentic **1982 BBC Micro MODE 1** picture. Press **F10** (or **⌃⌘F**) for full screen.
+- **Display Modes:** Press **F12** (or **G**) at any time to switch live between **2027 Hi-Res HDR** (nebula backdrop, shaded ships and asteroids, dynamic lighting, bloom, shockwaves) and the authentic **1982 BBC Micro MODE 1** picture. Press **F10** (or **⌃⌘F**) for full screen. The first time you play, the game starts in the BBC Micro picture; after that it starts in whichever you used last.
 - **Audio:** Stereo audio adapts automatically — warm procedural **2027 synthwave music** (**F4**) and stereo-panned sci-fi effects (**F3**) in Hi-Res, or authentic BBC Micro chip tones (laser sweep, saucer warble, accelerating heartbeat, explosions) in classic mode.
-- **Saved Progress & High Scores:** Top-10 Hall of Fame (seeded with the original *Acornsoft* 1,000-point table) saves automatically in `~/Library/Application Support/Meteors/highscores.json`. Display mode preference is remembered between launches.
-
+- **Saved Progress & High Scores:** Top-10 Hall of Fame (seeded with the original *Acornsoft* 1,000-point table) saves automatically in `~/Library/Application Support/Meteors/highscores.json`.
 # Credits
 
 - **Original game:** *Meteors* (1982) by **Neil Raine** / **Acornsoft** (BSD 3-Clause, `Copyright (c) 1990, Neil Raine`).
