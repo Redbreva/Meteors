@@ -578,14 +578,23 @@ final class GameScene {
         b.rect(x: 150, y: 382, w: 724, h: 2.5, color: color(1.0, 0.65, 0.12, 0.8))
         b.glowText("METEORS", x: Self.picW * 0.5, y: 422, size: 112, style: .display, align: .center,
                    color: color(0.95, 0.98, 1.0), glowStrength: 0.9, tracking: 8)
-        b.text("2027 HI-RES EDITION   ·   ACORNSOFT (1982) BY NEIL RAINE", x: Self.picW * 0.5, y: 344, size: 14, style: .mono, align: .center, color: Self.bbcCyan)
-        if Int(animTime * 2.2) % 2 == 0 {
-            let prompt = controllerSession.isJoystickActive ? "PRESS SPACE, F1 OR ✕ / A TO PLAY" : "PRESS SPACE, RETURN OR F1 TO PLAY"
-            b.glowText(prompt, x: Self.picW * 0.5, y: 268, size: 20, style: .mono, align: .center,
-                       color: Self.bbcYellow, glowStrength: 0.55)
-        }
-        b.text("F4 MUSIC   ·   F5 HI-SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING   ·   F12 BBC MODE",
-               x: Self.picW * 0.5, y: 162, size: 12.5, style: .mono, align: .center, color: Self.bbcWhite)
+        backedText("2027 HI-RES EDITION   ·   ACORNSOFT (1982) BY NEIL RAINE", y: 344, size: 14, color: Self.bbcCyan, into: &b)
+        let bright = Int(animTime * 2.2) % 2 == 0
+        backedText(playPrompt, y: 268, size: 20, color: Self.bbcYellow * (bright ? 1 : 0.55), glow: bright ? 0.55 : 0, into: &b)
+        backedText("F4 MUSIC   ·   F5 HI-SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING   ·   F12 BBC MODE",
+                   y: 162, size: 12.5, color: Self.bbcWhite, into: &b)
+    }
+
+    private var playPrompt: String {
+        controllerSession.isJoystickActive ? "PRESS SPACE, F1 OR ✕ / A TO PLAY" : "PRESS SPACE, RETURN OR F1 TO PLAY"
+    }
+
+    /// A centred line of title text on its own black panel, so the meteors don't run through it: 70% black in
+    /// Hi-Res, solid in the BBC picture, whose field is already black.
+    private func backedText(_ s: String, y: Float, size: Float, color c: RGBA, glow: Float = 0, into b: inout SpriteBatch) {
+        let w = b.textWidth(s, size: size, style: .mono)
+        TitlePanel.line(into: &b, cx: Self.picW * 0.5, y: y, width: w, size: size, style: .standard(bbc: displayMode != .modern))
+        b.glowText(s, x: Self.picW * 0.5, y: y, size: size, style: .mono, align: .center, color: c, glowStrength: glow)
     }
 
     private func drawBBCTitleOverlay(into b: inout SpriteBatch) {
@@ -595,13 +604,10 @@ final class GameScene {
             "METEORS", into: &b, cx: Self.picW * 0.5, cy: 454, width: 680, maxPixel: 13,
             rows: [Self.bbcYellow, Self.bbcYellow, Self.bbcCyan, Self.bbcCyan, Self.bbcCyan, Self.bbcRed, Self.bbcRed, Self.bbcYellow]
         )
-        b.text("ACORNSOFT (1982)  ·  BY NEIL RAINE  ·  v1.1", x: Self.picW * 0.5, y: 332, size: 15, style: .mono, align: .center, color: Self.bbcCyan)
-        if Int(animTime * 2.2) % 2 == 0 {
-            let prompt = controllerSession.isJoystickActive ? "PRESS SPACE, F1 OR ✕ / A TO PLAY" : "PRESS SPACE, RETURN OR F1 TO PLAY"
-            b.text(prompt, x: Self.picW * 0.5, y: 266, size: 18, style: .mono, align: .center, color: Self.bbcYellow)
-        }
-        b.text("F5 HI-SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING   ·   F12 HI-RES", x: Self.picW * 0.5, y: 170, size: 13, style: .mono, align: .center, color: Self.bbcWhite)
-        b.text("AUTHENTIC 1982 BBC MICRO MODE 1", x: Self.picW * 0.5, y: 138, size: 12, style: .mono, align: .center, color: Self.bbcMuted)
+        backedText("ACORNSOFT (1982)  ·  BY NEIL RAINE  ·  v1.1", y: 332, size: 15, color: Self.bbcCyan, into: &b)
+        backedText(playPrompt, y: 266, size: 18, color: Int(animTime * 2.2) % 2 == 0 ? Self.bbcYellow : RGBA(0, 0, 0, 0), into: &b)
+        backedText("F5 HI-SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING   ·   F12 HI-RES", y: 170, size: 13, color: Self.bbcWhite, into: &b)
+        backedText("AUTHENTIC 1982 BBC MICRO MODE 1", y: 138, size: 12, color: Self.bbcMuted, into: &b)
     }
 
     private func drawPanelBox(x: Float, y: Float, w: Float, h: Float, title: String, into b: inout SpriteBatch) {
