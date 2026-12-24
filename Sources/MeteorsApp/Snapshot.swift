@@ -99,6 +99,7 @@ enum SnapshotRunner {
             ("04_high_scores.png", .modern, { $0.game.subPage = .highScores }),
             ("05_controls.png", .modern, { $0.game.subPage = .controls }),
             ("06_briefing.png", .modern, { $0.game.subPage = .briefing }),
+            ("08_title_bbc.png", .micro, { _ in }),
             ("07_bbc_micro.png", .micro, { sc in
                 sc.game.startNewGame()
                 sc.game.addScore(1420)

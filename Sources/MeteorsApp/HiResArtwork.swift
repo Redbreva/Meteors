@@ -259,13 +259,6 @@ enum HiResArtwork {
         }
 
         ctx.restoreGState()
-
-        // Crisp subtle cyan rim edge (refined, not chunky)
-        ctx.setLineJoin(.round)
-        ctx.setLineWidth(max(1.2, rad * 0.030))
-        ctx.setStrokeColor(rg(0x66EAFF, 0.52))
-        ctx.addPath(poly)
-        ctx.strokePath()
     }
 
     /// Armoured crimson dreadnought saucer (Large) or obsidian-magenta interceptor (Small).

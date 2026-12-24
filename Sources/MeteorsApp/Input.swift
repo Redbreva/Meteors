@@ -36,7 +36,20 @@ final class InputManager {
         ctrlHeld = false
     }
 
-    func keyDown(_ code: UInt16, characters: String?) {
+    /// Space, Return or A has just started the game, and must be let go before it fires.
+    func dropStartKeys() {
+        heldKeyCodes.subtract([36, 49, 76])
+        startHeld = true
+    }
+
+    private var startHeld = false
+    private func padA(_ isPressed: Bool) -> Bool {
+        if !isPressed { startHeld = false }
+        return isPressed && !startHeld
+    }
+
+    func keyDown(_ code: UInt16, characters: String?, isRepeat: Bool = false) {
+        if isRepeat, !textEntryActive { return }   // a key still held is not a new press
         if textEntryActive {
             if code == 51 { // backspace
                 onBackspace?()
@@ -80,11 +93,10 @@ final class InputManager {
             onFKey?(12)
             return
         }
+        heldKeyCodes.insert(code)
         if code == 36 || code == 76 || code == 49 { // Return / Enter / Space
             onStartOrConfirm?()
         }
-
-        heldKeyCodes.insert(code)
     }
 
     func keyUp(_ code: UInt16) {
@@ -122,7 +134,7 @@ final class InputManager {
             if lx < -0.35 || pad.dpad.left.isPressed { state.rotateLeft = true }
             if lx > 0.35 || pad.dpad.right.isPressed { state.rotateRight = true }
             if pad.rightTrigger.value > 0.25 || pad.leftTrigger.value > 0.25 { state.thrust = true }
-            if pad.buttonA.isPressed || pad.rightShoulder.isPressed { state.fire = true }
+            if padA(pad.buttonA.isPressed) || pad.rightShoulder.isPressed { state.fire = true }
             if pad.buttonX.isPressed || pad.leftShoulder.isPressed { state.hyperspace = true }
         }
 

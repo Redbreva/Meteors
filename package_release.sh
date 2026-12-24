@@ -2,7 +2,7 @@
 # Usage: ./package_release.sh [version]   -> .dmg, .zip and checksums in ~/Developer/Builds/Meteors/dist
 set -euo pipefail
 cd "$(dirname "$0")"
-VERSION="${1:-1.1}"
+VERSION="${1:-1.2}"
 NAME="Meteors-v${VERSION}-macOS-arm64"
 BUILD_DIR="${METEORS_BUILD_DIR:-$HOME/Developer/Builds/Meteors}"
 DIST="$BUILD_DIR/dist"

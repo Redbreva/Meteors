@@ -36,7 +36,7 @@ final class GameView: MTKView, MTKViewDelegate {
     }
 
     override func keyDown(with event: NSEvent) {
-        input.keyDown(event.keyCode, characters: event.characters)
+        input.keyDown(event.keyCode, characters: event.characters, isRepeat: event.isARepeat)
     }
 
     override func keyUp(with event: NSEvent) {

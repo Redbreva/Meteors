@@ -100,6 +100,7 @@ final class GameScene {
     }
 
     func handleConfirm() {
+        if game.mode != .playing { input.dropStartKeys() }
         switch game.mode {
         case .title:
             if game.subPage != .none {
@@ -450,6 +451,7 @@ final class GameScene {
             // Composite shake & flash
             let so = vfx.shakeOffset(time: animTime)
             frame.composite.shake = SIMD4(so.x, so.y, 0.34, 0.42)
+            frame.soft = game.mode == .title
             frame.composite.flash = SIMD4(vfx.flashRGB.x, vfx.flashRGB.y, vfx.flashRGB.z, vfx.flashAlpha)
         } else {
             // ---------------- Authentic 1982 BBC Micro MODE 1 Path ----------------
@@ -574,15 +576,31 @@ final class GameScene {
     }
 
     private func drawHiResTitleOverlay(into b: inout SpriteBatch) {
-        b.rect(x: 150, y: 550, w: 724, h: 2.5, color: color(0.0, 0.85, 1.0, 0.8))
-        b.rect(x: 150, y: 382, w: 724, h: 2.5, color: color(1.0, 0.65, 0.12, 0.8))
-        b.glowText("METEORS", x: Self.picW * 0.5, y: 422, size: 112, style: .display, align: .center,
+        b.rect(x: 0, y: Self.bottomBand, w: Self.picW, h: Self.picH - Self.topBand - Self.bottomBand, color: RGBA(0, 0, 0, TitleBackdrop.linearFade))
+        b.rect(x: 150, y: 644, w: 724, h: 2.5, color: color(0.0, 0.85, 1.0, 0.8))
+        b.rect(x: 150, y: 490, w: 724, h: 2.5, color: color(1.0, 0.65, 0.12, 0.8))
+        b.glowText("METEORS", x: Self.picW * 0.5, y: 528, size: 112, style: .display, align: .center,
                    color: color(0.95, 0.98, 1.0), glowStrength: 0.9, tracking: 8)
-        backedText("2027 HI-RES EDITION   ·   ACORNSOFT (1982) BY NEIL RAINE", y: 344, size: 14, color: Self.bbcCyan, into: &b)
+        backedText("2027 HI-RES EDITION   ·   ACORNSOFT (1982) BY NEIL RAINE", y: 460, size: 14, color: Self.bbcCyan, into: &b)
         let bright = Int(animTime * 2.2) % 2 == 0
-        backedText(playPrompt, y: 268, size: 20, color: Self.bbcYellow * (bright ? 1 : 0.55), glow: bright ? 0.55 : 0, into: &b)
-        backedText("F4 MUSIC   ·   F5 HI-SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING   ·   F12 BBC MODE",
-                   y: 162, size: 12.5, color: Self.bbcWhite, into: &b)
+        backedText(playPrompt, y: 253, size: 20, color: Self.bbcYellow * (bright ? 1 : 0.55), glow: bright ? 0.55 : 0, into: &b)
+        drawTopThree(into: &b)
+        backedText("F5 HIGH SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING",
+                   y: 58, size: 12.5, color: Self.bbcWhite, into: &b)
+    }
+
+    /// The best three scores, under the prompt on both title pages.
+    private func drawTopThree(into b: inout SpriteBatch) {
+        let top = game.highScores.entries.prefix(3), first: Float = 176
+        guard !top.isEmpty else { return }
+        TitlePanel.rows(into: &b, cx: Self.picW * 0.5, first: first, last: first - Float(top.count - 1) * 26, width: 380,
+                        style: .standard(bbc: displayMode != .modern))
+        for (i, e) in top.enumerated() {
+            let y = first - Float(i) * 26
+            b.text("\(i + 1).", x: Self.picW * 0.5 - 166, y: y, size: 18, style: .mono, align: .left, color: Self.bbcCyan)
+            b.text(e.name, x: Self.picW * 0.5 - 126, y: y, size: 18, style: .mono, align: .left, color: Self.bbcWhite)
+            b.text("\(e.score)", x: Self.picW * 0.5 + 166, y: y, size: 18, style: .mono, align: .right, color: Self.bbcWhite)
+        }
     }
 
     private var playPrompt: String {
@@ -598,16 +616,16 @@ final class GameScene {
     }
 
     private func drawBBCTitleOverlay(into b: inout SpriteBatch) {
-        b.rect(x: 132, y: 540, w: 760, h: 4, color: Self.bbcYellow)
-        b.rect(x: 132, y: 368, w: 760, h: 4, color: Self.bbcCyan)
+        b.rect(x: 132, y: 644, w: 760, h: 4, color: Self.bbcYellow)
+        b.rect(x: 132, y: 488, w: 760, h: 4, color: Self.bbcCyan)
         BBCTitle.draw(
-            "METEORS", into: &b, cx: Self.picW * 0.5, cy: 454, width: 680, maxPixel: 13,
+            "METEORS", into: &b, cx: Self.picW * 0.5, cy: 568, width: 680, maxPixel: 13,
             rows: [Self.bbcYellow, Self.bbcYellow, Self.bbcCyan, Self.bbcCyan, Self.bbcCyan, Self.bbcRed, Self.bbcRed, Self.bbcYellow]
         )
-        backedText("ACORNSOFT (1982)  ·  BY NEIL RAINE  ·  v1.1", y: 332, size: 15, color: Self.bbcCyan, into: &b)
-        backedText(playPrompt, y: 266, size: 18, color: Int(animTime * 2.2) % 2 == 0 ? Self.bbcYellow : RGBA(0, 0, 0, 0), into: &b)
-        backedText("F5 HI-SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING   ·   F12 HI-RES", y: 170, size: 13, color: Self.bbcWhite, into: &b)
-        backedText("AUTHENTIC 1982 BBC MICRO MODE 1", y: 138, size: 12, color: Self.bbcMuted, into: &b)
+        backedText("ACORNSOFT (1982)  ·  BY NEIL RAINE", y: 458, size: 15, color: Self.bbcCyan, into: &b)
+        backedText(playPrompt, y: 253, size: 18, color: Int(animTime * 2.2) % 2 == 0 ? Self.bbcYellow : RGBA(0, 0, 0, 0), into: &b)
+        drawTopThree(into: &b)
+        backedText("F5 HIGH SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING", y: 58, size: 13, color: Self.bbcWhite, into: &b)
     }
 
     private func drawPanelBox(x: Float, y: Float, w: Float, h: Float, title: String, into b: inout SpriteBatch) {

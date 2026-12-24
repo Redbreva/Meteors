@@ -1,6 +1,6 @@
 ---
 title: Meteors
-subtitle: macOS Native Edition — Version 1.1
+subtitle: macOS Native Edition — Version 1.2
 cover: ../00_title.png
 cover_alt: Meteors 2027 Hi-Res Edition title screen
 palette: 08162C 007EA8 E6F7FF

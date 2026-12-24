@@ -1,4 +1,4 @@
-# Meteors — v1.1 (2027 Hi-Res & BBC Micro Edition for macOS)
+# Meteors — v1.2 (2027 Hi-Res & BBC Micro Edition for macOS)
 
 A native macOS port of **Meteors**, Neil Raine's 1982 Acornsoft space shooter for the BBC Micro, built from the original source code and shape tables. Play it with the authentic 1982 BBC Micro MODE 1 picture and sounds, or press **F12** at any time for new 2027 Hi-Res HDR artwork.
 
@@ -15,7 +15,13 @@ Destroy every meteor on the screen to reach the next **Sheet**, where more of th
 3. **Hyperspace:** jumps to a random spot and stops your drift, but about 1 jump in 6 destroys your ship.
 4. **Lives:** you start with **3 ships** and earn another every **10,000** points.
 
-## What's New in v1.1
+## What's New in v1.2
+
+- **A new title page**, like the other games in the series: the title, how to start and the best three scores, over a drifting field of meteors.
+- **Meteors without outlines**: the Hi-Res rocks no longer have a coloured line round them, in the game and on the app icon.
+- **A clean start**: the key or button that starts a game is no longer also taken as your first move or shot in it.
+
+## What Was New in v1.1
 
 The first version to download.
 
