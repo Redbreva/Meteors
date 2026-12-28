@@ -79,6 +79,11 @@ You need Xcode or the Swift 5.10 (or later) toolchain. The shared [BBCGameKit](h
 
 Everything is built in `~/Developer/Builds/Meteors`. Set `METEORS_BUILD_DIR` to use another folder.
 
+### In a browser
+
+`Web` builds the same game for a web browser, from the same source: see [Web/README.md](Web/README.md). It is not part of the
+Mac downloads, and the Mac app doesn't need it.
+
 ## Credits
 
 - **Original game:** *Meteors* (1982) by **Neil Raine**, published by **Acornsoft**. Its source is used under the BSD 3-Clause licence in [LICENSE](LICENSE).
